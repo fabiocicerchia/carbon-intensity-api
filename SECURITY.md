@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-carbon-intensity-api` receives security fixes.
+Only the latest release of `carbon-intensity-api` receives security fixes.
 
 ## Reporting a vulnerability
 
