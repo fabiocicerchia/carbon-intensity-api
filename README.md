@@ -21,7 +21,7 @@ before syncing it up. The bucket only **serves** those files — nothing
 recomputes them, they go out verbatim. This keeps a single, auditable source of
 truth and avoids double computation.
 
-```
+```text
 ./sync.sh  ──compute──▶  data/  ──sync──▶  bucket ──serve──▶ CDN ──▶ clients
 ```
 

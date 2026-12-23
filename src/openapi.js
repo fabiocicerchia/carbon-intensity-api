@@ -11,7 +11,7 @@
 
 import PKG from "../package.json" with { type: "json" };
 import { COUNTRIES } from "./data.js";
-import { PROVIDER_SOURCES, ZONES, providersFor, zonesFor } from "./live.js";
+import { PROVIDER_SOURCES, providersFor, ZONES, zonesFor } from "./live.js";
 
 const SERVER = "https://ci-api.fabiocicerchia.it";
 const SECONDS_PER_HOUR = 3600;

@@ -34,6 +34,5 @@ jobs:
       - name: Install
         run: npm ci
 
-      # Coverage is reported, not gated — FC-GEN-041 sets 80% as the target.
       - name: Test
-        run: npx jest --coverage
+        run: npm test

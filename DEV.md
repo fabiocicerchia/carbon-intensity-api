@@ -38,14 +38,14 @@ bucket, the endpoint and the credentials) and commits `data/` for audit. The
 bucket is **served directly** on the custom domain — no Worker, no application
 in the request path. Nothing reads GitHub at runtime.
 
-```
+```text
 hourly Action ─► api/sync.sh ─► data/ ─► aws s3 sync ─► bucket ─► clients
                                    └► committed in the deployment repo (audit)
 ```
 
 Run by hand, it is the same script with the same result:
 
-```
+```text
 ./sync.sh ─► data/ ─► aws s3 sync ─► bucket
 ```
 
@@ -84,20 +84,20 @@ deployment's is, in the deployment repo's `DEV.md`.
 1. **Create the bucket**, and give it a public custom domain. That hostname can
    only point at one thing, so nothing else may hold the route.
 
-2. **Rewrite `/` to the landing page.** A public bucket has no index document,
+1. **Rewrite `/` to the landing page.** A public bucket has no index document,
    so `/` 404s until the edge rewrites it to `/index.html`. An edge rewrite rule
    does it with no code in the request path.
 
-3. **Set the environment** wherever `sync.sh` runs: `S3_BUCKET`, `S3_ENDPOINT`,
+1. **Set the environment** wherever `sync.sh` runs: `S3_BUCKET`, `S3_ENDPOINT`,
    `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and optionally `ENTSOE_TOKEN`
    and `EIA_TOKEN` to unlock the token-gated providers. `sync.sh` refuses to
    start without the first four rather than leaving the bucket empty behind a
    green run.
 
-4. **Seed the bucket** by running it once. Until the first sync lands every path
+1. **Seed the bucket** by running it once. Until the first sync lands every path
    404s — there is no fallback layer.
 
-5. **CORS**, if browsers on other origins will call it. Same-origin calls from
+1. **CORS**, if browsers on other origins will call it. Same-origin calls from
    the landing page do not need it; a third-party web app does.
 
 ### Key layout
@@ -112,7 +112,7 @@ the deployment workflow's job, patching up afterwards what the sync had just
 mislabelled; it is `sync.sh`'s now, so a hand-run publish produces the same
 bucket a scheduled one does.
 
-```
+```text
 v2/DE/yearly             annual average, every country
 v2/DE/past-hour          last completed clock hour
 v2/DE/current-hour       hour in progress
@@ -410,7 +410,7 @@ hourly Action; nothing runs at request time.
   give-up through `onFailure` instead of swallowing it, and `bin/pipeline.js`
   prints one line per provider:
 
-  ```
+  ```text
   provider ENTSO-E: 2/3 series, newest data 3h01m behind (last error: HTTP 400 for …periodStart=…&securityToken=***)
   provider NESO: 1/1 series, newest data 0h16m behind
   ```

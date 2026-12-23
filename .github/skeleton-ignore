@@ -3,3 +3,4 @@
 # Remove a line once the skeleton can express what the file does here.
 
 biome.jsonc  # a stricter rule set than the node tier's
+.github/workflows/ci.yml  # tests run on node:test, not jest
