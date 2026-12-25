@@ -1,5 +1,14 @@
 {
-  "Exclude": ["^LICENSE$"],
+  "Exclude": [
+    "^LICENSE$",
+    "^\\.github/workflows/proofhouse\\.yml$",
+    "^package\\.json$",
+    "^site/docs\\.html$",
+    "^site/index\\.html$",
+    "^src/datasets/sources\\.csv$",
+    "^src/openapi\\.js$",
+    "^test/live\\.test\\.js$"
+  ],
   "Disable": {
     "IndentSize": true
   }

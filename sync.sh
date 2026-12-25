@@ -13,7 +13,7 @@ set -eu
 # Paths are resolved from this script rather than from the working directory:
 # the deployment repo runs this from a submodule checkout, where the build has
 # to land in that repo's data/ while the pipeline is read from here.
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 OUT_DIR="${OUT_DIR:-data}"
 
 # Anything the pipeline rewrites is newer than this; it skips unchanged files.
