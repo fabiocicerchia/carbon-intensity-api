@@ -2,7 +2,7 @@
 //
 // A day is written by folding the provider series into per-hour means and
 // upserting them into that day's document. Because a fetch covers a window
-// (twelve hours for ENTSO-E, the whole delivery day for IESO) and not a single
+// (a day for ENTSO-E, the whole delivery day for IESO) and not a single
 // instant, every run refills every hour it can see — so a dropped run heals
 // itself on the next one instead of leaving a permanent gap.
 //

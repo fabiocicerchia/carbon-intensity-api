@@ -70,7 +70,7 @@ same reason they are measured-only.
 
 `/past-hour` additionally needs a **complete** hour — one holding all
 `points_expected` of its points. How quickly that happens depends on how much
-the provider hands over per call: ENTSO-E returns twelve hours at a time and
+the provider hands over per call: ENTSO-E returns a day at a time and
 IESO the whole delivery day, so their hours complete as soon as they are over. A
 provider that publishes one snapshot per call (OpenNEM, EMC, Eskom, ONS) reports
 `resolution_sec: 3600`, so one point completes its hour — for those, `complete`
