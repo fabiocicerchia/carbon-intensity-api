@@ -442,7 +442,7 @@ hourly Action; nothing runs at request time.
   meanwhile — during the 2026-08-29 maintenance the retries turned 48
   pointless requests per run into 144, three times an hour, against a service
   that was down.
-- **Provider fetch windows:** ENTSO-E is asked for `ENTSOE_WINDOW_HOURS` (12) up
+- **Provider fetch windows:** ENTSO-E is asked for `ENTSOE_WINDOW_HOURS` (24) up
   to now. The platform runs one to four hours behind real time and answers a
   window it has no data for with HTTP 400, not an empty document, so a window
   narrower than the lag is indistinguishable from an outage. The three-hour

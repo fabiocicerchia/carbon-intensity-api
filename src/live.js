@@ -371,7 +371,7 @@ export function newestReading(s) {
 
 // --- ENTSO-E (dependency-free XML extraction of A75) --------------------------
 // Upper bound on how many step-slots one Period may expand to. Two days at
-// PT15M — far beyond the twelve hours we ask for, and small enough that a
+// PT15M — twice the day we ask for, and small enough that a
 // document declaring a nonsense interval cannot run the machine out of memory.
 const SLOTS_PER_HOUR_AT_PT15M = 4;
 const MAX_PERIOD_DAYS = 2;
@@ -464,7 +464,7 @@ export function parseEntsoe(xml) {
       parsed.sort((a, b) => a.pos - b.pos);
       // The Period's own end says how many slots the last point covers. Capped
       // so a malformed interval cannot make this loop enormous; our own window
-      // is twelve hours, well inside it.
+      // is a day, well inside it.
       const lastSlot = endM
         ? Math.min(
             Math.round((parseDt(endM[1]).getTime() - start.getTime()) / (step * MS_PER_MINUTE)),
@@ -924,9 +924,10 @@ function pad(n) {
 // indistinguishable from the provider being gone: the country drops out of the
 // snapshot, /past-hour is deleted, and /current-hour freezes at whatever it
 // last held. That is exactly how DE, AT, IT, NL and PL lost /past-hour on
-// 2026-08-29 while the runs stayed green. Twelve hours is well past the worst
-// lag observed and still a small document at PT15M.
-export const ENTSOE_WINDOW_HOURS = 12;
+// 2026-08-29 while the runs stayed green. A day, not the twelve hours it was:
+// after a longer outage only the window's hours were ever refetched (IT lost
+// 12-21 00-15h and 12-23 04-13h), and a day still overlaps a missed run.
+export const ENTSOE_WINDOW_HOURS = 24;
 
 // `window` is {start, end} as Dates, for backfilling a past range; omitted, the
 // pipeline's own trailing window is used. A75 accepts up to a year per request,
@@ -1054,7 +1055,7 @@ export async function fetchEnergyCharts(code, window = null) {
   // content available", which looks exactly like a country this feed does not
   // carry — so the window is expressed as two calendar days and trimmed by the
   // hourly means afterwards. Yesterday to today is 30-48h depending on where
-  // the feed puts a local midnight; more than the twelve hours wanted, and
+  // the feed puts a local midnight; more than the day wanted, and
   // small enough not to care.
   const day = (d) => d.toISOString().slice(0, ISO_DATE_LENGTH);
   const now = new Date();
